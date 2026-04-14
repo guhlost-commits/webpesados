@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebPesados — Compre e Venda Caminhões</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#fff;color:#222;line-height:1.5;font-size:14px}
+a{text-decoration:none;color:inherit}button{font-family:'Inter',sans-serif;cursor:pointer;border:none;outline:none}
+input,select{font-family:'Inter',sans-serif;outline:none;border:none}
+:root{--r:#E8411A;--rd:#C73514;--rl:#FFF0EC;--n:#1A2332;--g1:#F5F5F5;--g2:#EBEBEB;--g4:#888;--g5:#444}
+/* TOPBAR */
+.tb{background:var(--n);height:36px;display:flex;align-items:center;padding:0 24px;gap:20px}
+.tb a{color:#aab4c0;font-size:12px;font-weight:500}.tb a:hover{color:#fff}.sep{color:#3a4a5a}.tr{margin-left:auto;display:flex;gap:16px}
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--g2);display:flex;align-items:center;height:64px;padding:0 24px;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.logo{font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--n);flex-shrink:0}.logo span{color:var(--r)}
+.nsb{flex:1;max-width:480px;margin:0 auto;display:flex;align-items:center;background:var(--g1);border:1.5px solid var(--g2);border-radius:24px;height:40px;padding:0 16px;gap:8px}
+.nsb:focus-within{border-color:var(--r);background:#fff}.nsb input{flex:1;background:transparent;font-size:13px}.nsb input::placeholder{color:#bbb}
+.nsb button{background:var(--r);color:#fff;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700}
+.nl{display:flex;align-items:center;gap:2px}.nl a{padding:6px 10px;border-radius:6px;font-size:13px;font-weight:500;color:var(--g5)}.nl a:hover{background:var(--g1)}.nl a.act{color:var(--r)}
+.nr{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+.bo{border:1.5px solid var(--r);color:var(--r);border-radius:6px;padding:7px 14px;font-size:13px;font-weight:700;background:transparent}.bo:hover{background:var(--rl)}
+.bs{background:var(--r);color:#fff;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:700}.bs:hover{background:var(--rd)}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--n),#243548);padding:40px 24px 52px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:400px;height:400px;border-radius:50%;background:rgba(232,65,26,.08)}
+.hi{max-width:880px;margin:0 auto;position:relative;z-index:1}
+.hi h1{color:#fff;font-size:28px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}.hi h1 span{color:var(--r)}
+.hi>p{color:#aab4c0;font-size:14px;margin-bottom:20px}
+.sbox{background:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 28px rgba(0,0,0,.18)}
+.stabs{display:flex;margin-bottom:16px;border-bottom:2px solid var(--g2)}
+.stb{padding:8px 18px 10px;font-size:13px;font-weight:600;color:var(--g4);border:none;background:transparent;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer}
+.stb.act{color:var(--r);border-bottom-color:var(--r)}
+.srow{display:grid;grid-template-columns:1fr 1fr 1fr 140px auto;gap:10px;align-items:end}
+.sf label{display:block;font-size:11px;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.sf select,.sf input{width:100%;height:44px;border:1.5px solid var(--g2);border-radius:8px;padding:0 12px;font-size:13px;color:var(--n);background:#fff;appearance:none}
+.sf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.sf select:focus,.sf input:focus{border-color:var(--r)}
+.sbtn{height:44px;background:var(--r);color:#fff;border-radius:8px;padding:0 22px;font-size:14px;font-weight:700;white-space:nowrap}.sbtn:hover{background:var(--rd)}
+.se{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tp{display:inline-flex;background:var(--g1);border:1px solid var(--g2);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--g5);cursor:pointer}.tp:hover{border-color:var(--r);color:var(--r)}
+/* CATS */
+.catb{background:var(--g1);border-bottom:1px solid var(--g2)}
+.sec{max-width:1180px;margin:0 auto;padding:28px 24px}
+.cg{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.ci{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--g2);border-radius:10px;padding:14px 6px;cursor:pointer;transition:all .2s;text-align:center}
+.ci:hover,.ci.act{border-color:var(--r);background:var(--rl);transform:translateY(-2px)}
+.ce{font-size:26px}.cn{font-size:11px;font-weight:700;color:var(--n);line-height:1.2}.cc{font-size:10px;color:var(--g4)}
+/* FEIRAO */
+.bf{background:linear-gradient(90deg,#111827,var(--n),#111827);border-radius:12px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative;overflow:hidden}
+.bf::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--r)}
+.bfl h2{color:#fff;font-size:20px;font-weight:800;margin-bottom:4px}.bfl h2 span{color:var(--r)}.bfl p{color:#aab4c0;font-size:13px}
+.bfst{display:flex;gap:24px}.bfs{text-align:center}.bfs .nv{font-size:22px;font-weight:800;color:var(--r)}.bfs .lv{font-size:11px;color:#aab4c0}
+/* RESULTS LAYOUT */
+.rl{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:230px 1fr;gap:18px}
+.sd{background:#fff;border:1.5px solid var(--g2);border-radius:10px;padding:16px;height:fit-content;position:sticky;top:76px}
+.sdt{font-size:14px;font-weight:800;color:var(--n);margin-bottom:14px;display:flex;justify-content:space-between}.sdt a{font-size:12px;color:var(--r);font-weight:600}
+.fg{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--g2)}.fg:last-child{border-bottom:none;margin-bottom:0}
+.fl{font-size:11px;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.fsl{width:100%;height:36px;border:1.5px solid var(--g2);border-radius:6px;padding:0 10px;font-size:12px;color:var(--n);appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center}
+.fc{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer}.fc input[type=checkbox]{accent-color:var(--r);width:14px;height:14px}.fc label{font-size:12px;color:var(--g5)}.cnt{margin-left:auto;font-size:11px;color:var(--g4)}
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pr2 input{border:1.5px solid var(--g2);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--n);width:100%}
+/* CARD H */
+.lc{display:flex;flex-direction:column;gap:12px}
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rc{font-size:14px;font-weight:700;color:var(--n)}.rc span{color:var(--r)}
+.hc{border:1.5px solid var(--g2);border-radius:10px;background:#fff;display:grid;grid-template-columns:200px 1fr 170px;overflow:hidden;transition:box-shadow .2s,transform .15s;cursor:pointer}
+.hc:hover{box-shadow:0 6px 28px rgba(0,0,0,.12);transform:translateY(-2px)}
+.hci{height:140px;background:linear-gradient(135deg,#e8edf4,#d0d8e4);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.hci .bv{position:absolute;bottom:5px;left:5px;background:#fff;color:#1B7F3E;border:1px solid #1B7F3E;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px}
+.hcb{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.hct{font-size:14px;font-weight:800;color:var(--n);margin-bottom:2px}.hcs{font-size:12px;color:var(--g4);margin-bottom:8px}
+.hcsp{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.vs{font-size:10px;font-weight:600;color:var(--g5);background:var(--g1);border-radius:3px;padding:2px 6px}
+.hcd{font-size:12px;color:var(--g5);line-height:1.5}
+.hcr{padding:14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;border-left:1px solid var(--g2)}
+.hp{font-size:19px;font-weight:800;color:var(--n)}.hp small{font-size:11px;font-weight:400;color:var(--g4);display:block}
+.hbts{display:flex;flex-direction:column;gap:5px;width:100%}
+.hb1{background:var(--r);color:#fff;border-radius:6px;padding:7px 0;font-size:12px;font-weight:700;text-align:center}.hb1:hover{background:var(--rd)}
+.hb2{background:#25D366;color:#fff;border-radius:6px;padding:6px 0;font-size:12px;font-weight:700;text-align:center}
+.hb3{border:1.5px solid var(--g2);color:var(--g5);border-radius:6px;padding:6px 0;font-size:12px;text-align:center;background:#fff;font-weight:600}
+/* DESTAQUE */
+.adb{background:var(--rl);border:1.5px solid rgba(232,65,26,.2);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.adb .ico{font-size:26px}.adb h4{font-size:13px;font-weight:800;color:var(--n)}.adb p{font-size:12px;color:var(--g4)}.adb .bs{margin-left:auto;padding:7px 16px;font-size:12px}
+/* CARDS V */
+.cg2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vc{border:1.5px solid var(--g2);border-radius:10px;overflow:hidden;background:#fff;transition:all .2s;cursor:pointer}
+.vc:hover{box-shadow:0 6px 28px rgba(0,0,0,.12);transform:translateY(-3px)}
+.vci{height:150px;background:linear-gradient(135deg,#e8edf4,#d0d8e4);position:relative;display:flex;align-items:center;justify-content:center;font-size:48px}
+.vci .vbn{position:absolute;top:7px;left:7px;background:var(--r);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px}
+.vci .vbv{position:absolute;top:7px;right:7px;background:#fff;color:#1B7F3E;border:1px solid #1B7F3E;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px}
+.vci .vbf{position:absolute;bottom:0;left:0;right:0;background:rgba(26,35,50,.85);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;display:flex;justify-content:space-between}
+.vh{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+.vb{padding:10px}.vt{font-size:13px;font-weight:700;color:var(--n);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs2{font-size:11px;color:var(--g4);margin-bottom:7px}.vsp{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.vpr{display:flex;align-items:flex-end;justify-content:space-between}.vp{font-size:15px;font-weight:800;color:var(--n)}.vp small{font-size:10px;font-weight:400;color:var(--g4);display:block}
+.vbt{background:var(--r);color:#fff;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;border:none;cursor:pointer}
+/* SERVICES */
+.svcb{background:var(--g1);border-top:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.svcg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sc{background:#fff;border:1.5px solid var(--g2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:9px;cursor:pointer;transition:all .2s}
+.sc:hover{border-color:var(--r);box-shadow:0 4px 16px rgba(232,65,26,.08);transform:translateY(-2px)}
+.si{width:42px;height:42px;border-radius:9px;background:var(--rl);display:flex;align-items:center;justify-content:center;font-size:19px}
+.sct{font-size:13px;font-weight:800;color:var(--n)}.scd{font-size:12px;color:var(--g4);line-height:1.5}.scl{font-size:12px;font-weight:700;color:var(--r)}
+/* PAINEL */
+.pnb{background:var(--n)}.pni{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:40px 24px;max-width:1180px;margin:0 auto}
+.pnt h2{font-size:24px;font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-.5px}.pnt h2 span{color:var(--r)}
+.pnt p{color:#aab4c0;font-size:14px;line-height:1.7;margin-bottom:18px}
+.pck{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.pc{display:flex;align-items:center;gap:8px;font-size:13px;color:#d0d8e4}
+.pc::before{content:'✓';width:18px;height:18px;border-radius:50%;background:rgba(232,65,26,.2);color:var(--r);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;text-align:center;line-height:18px}
+.pnm{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pmb{background:var(--g1);padding:10px 14px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--g2)}
+.pd{width:10px;height:10px;border-radius:50%}.pmt{margin-left:6px;font-size:12px;font-weight:700;color:var(--g4)}
+.pbd{padding:14px}.pmst{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.psc{background:var(--g1);border-radius:7px;padding:9px;text-align:center}.psn{font-size:17px;font-weight:800;color:var(--r)}.psl{font-size:10px;color:var(--g4);margin-top:1px}
+.pmr{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;background:var(--g1);border-radius:6px;margin-bottom:5px}
+.pmin{display:flex;flex-direction:column;gap:1px}.pmrn{font-size:11px;font-weight:700;color:var(--n)}.pmrs{font-size:10px;color:var(--g4)}
+.pms{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;text-transform:uppercase}
+.sh2{background:rgba(232,65,26,.12);color:var(--r)}.sn{background:rgba(27,127,62,.12);color:#1B7F3E}.sw{background:rgba(136,136,136,.12);color:var(--g4)}
+/* PLANS */
+.plg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pl{border:1.5px solid var(--g2);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#fff;position:relative;transition:all .2s}
+.pl:hover{border-color:var(--r)}.pl.ft{border-color:var(--r);box-shadow:0 0 0 3px rgba(232,65,26,.1)}
+.plbg{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--r);color:#fff;font-size:10px;font-weight:800;padding:2px 12px;border-radius:20px;white-space:nowrap}
+.pln{font-size:15px;font-weight:800;color:var(--n)}.plp .am{font-size:26px;font-weight:800;color:var(--n)}.plp .mo{font-size:12px;color:var(--g4)}
+.plsp{height:1px;background:var(--g2)}.plf{display:flex;align-items:flex-start;gap:5px;font-size:12px;color:var(--g5)}.plf::before{content:'✓';color:var(--r);font-weight:800;flex-shrink:0;margin-top:1px}
+.plbt{margin-top:auto;text-align:center;padding:9px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer}.plbt.p{background:var(--r);color:#fff}.plbt.p:hover{background:var(--rd)}.plbt.s{border:1.5px solid var(--g2);color:var(--n);background:#fff}.plbt.s:hover{border-color:var(--r);color:var(--r)}
+/* BRANDS */
+.br{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center}
+.bb{border:1.5px solid var(--g2);border-radius:7px;padding:9px 16px;font-size:12px;font-weight:700;color:var(--g5);cursor:pointer;background:#fff}.bb:hover{border-color:var(--r);color:var(--r)}
+/* NEWS */
+.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nc{border:1.5px solid var(--g2);border-radius:9px;overflow:hidden;background:#fff;transition:box-shadow .15s}.nc:hover{box-shadow:0 2px 12px rgba(0,0,0,.10)}
+.ni{height:100px;background:linear-gradient(135deg,#e8edf4,#c0cad6);display:flex;align-items:center;justify-content:center;font-size:28px}
+.nb{padding:10px}.ntg{font-size:10px;font-weight:700;color:var(--r);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.ntt{font-size:12px;font-weight:700;color:var(--n);line-height:1.4}.nd{font-size:11px;color:var(--g4);margin-top:5px}
+/* APP */
+.apb{background:linear-gradient(135deg,var(--n),#243548);padding:30px 24px}
+.api{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:28px}
+.apt h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:7px}.apt h2 span{color:var(--r)}.apt p{color:#aab4c0;font-size:13px;line-height:1.6;margin-bottom:14px}
+.apbts{display:flex;gap:9px}.apbt{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:7px;padding:8px 14px;color:#fff}
+.apbt .asb{font-size:9px;color:#aab4c0}.apbt .anm{font-size:13px;font-weight:700}.app{display:flex;gap:10px;margin-left:auto}
+.pp{width:90px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;height:180px;font-size:36px;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+/* FOOTER */
+footer{background:#111827;padding:36px 24px 18px}.fi{max-width:1180px;margin:0 auto}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:28px;margin-bottom:24px}
+.fb .logo{font-size:20px;margin-bottom:9px}.fb p{color:#6b7a8d;font-size:12px;line-height:1.6;max-width:210px}
+.fsc{display:flex;gap:7px;margin-top:12px}.fsb{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:13px;color:#6b7a8d}.fsb:hover{background:var(--r);color:#fff}
+.fc2 h5{font-size:11px;font-weight:700;color:#9aa5b4;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}.fc2 a{display:block;color:#6b7a8d;font-size:12px;margin-bottom:6px}.fc2 a:hover{color:#fff}
+.fbt{border-top:1px solid rgba(255,255,255,.06);padding-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.fbt p{font-size:11px;color:#4a5568}.fbd{display:flex;gap:7px}.fbg{border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2px 7px;font-size:10px;color:#6b7a8d}
+/* UTILS */
+.dv{height:1px;background:var(--g2);margin:0 24px}
+.st{font-size:17px;font-weight:800;color:var(--n);letter-spacing:-.3px}.st span{color:var(--r)}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.sh .st{margin-bottom:0}
+.sa{font-size:13px;font-weight:600;color:var(--r)}.sa:hover{text-decoration:underline}
+.af{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.aft{display:inline-flex;align-items:center;gap:3px;background:var(--rl);border:1px solid rgba(232,65,26,.25);border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--r)}
+.aft button{background:none;color:var(--r);font-size:13px;line-height:1;cursor:pointer;border:none;margin-left:2px}
+.bc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--g4);margin-bottom:8px}
+.bc a{color:var(--g4)}.bc a:hover{color:var(--r)}.bc .sp{color:#ccc}
+.ssr{border:1.5px solid var(--g2);border-radius:6px;padding:5px 9px;font-size:12px;color:var(--n);appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 7px center;padding-right:22px}
+</style>
+</head>
+<body>
+
+<div class="tb">
+  <a href="#">Anuncie grátis</a><span class="sep">|</span>
+  <a href="#">Painel Revendas</a><span class="sep">|</span>
+  <a href="#">Financiamento</a><span class="sep">|</span>
+  <a href="#">Notícias</a>
+  <div class="tr"><a href="#">📱 App</a><span class="sep">|</span><a href="#">Entrar</a><span class="sep">|</span><a href="#">Cadastrar</a></div>
+</div>
+
+<nav class="nav">
+  <a href="#" class="logo"><span>WEB</span>PESADOS</a>
+  <div class="nsb">
+    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#888" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="M15 15l3 3"/></svg>
+    <input placeholder="Buscar caminhão, marca, modelo…">
+    <button>Buscar</button>
+  </div>
+  <div class="nl">
+    <a href="#" class="act">Comprar</a><a href="#">Vender</a><a href="#">Implementos</a><a href="#">Ônibus</a><a href="#">Serviços</a>
+  </div>
+  <div class="nr">
+    <button class="bo">Anunciar</button>
+    <button class="bs">Entrar</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hi">
+    <h1>Encontre o caminhão <span>certo pra você</span></h1>
+    <p>+400.000 veículos anunciados · 17.000+ revendas parceiras · Laudo vistoriado · Financiamento FINAME</p>
+    <div class="sbox">
+      <div class="stabs">
+        <button class="stb act" onclick="document.querySelectorAll('.stb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">Usados e Seminovos</button>
+        <button class="stb" onclick="document.querySelectorAll('.stb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">0 km</button>
+        <button class="stb" onclick="document.querySelectorAll('.stb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">Implementos</button>
+        <button class="stb" onclick="document.querySelectorAll('.stb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">Ônibus</button>
+        <button class="stb" onclick="document.querySelectorAll('.stb').forEach(t=>t.classList.remove('act'));this.classList.add('act')">🤖 Busca IA</button>
+      </div>
+      <div class="srow">
+        <div class="sf"><label>Tipo</label><select><option>Todos os tipos</option><option>Cavalo Mecânico</option><option>Truck 6×2</option><option>Toco 4×2</option><option>Bitruck 8×4</option></select></div>
+        <div class="sf"><label>Marca</label><select><option>Todas as marcas</option><option>Volvo</option><option>Mercedes-Benz</option><option>Scania</option><option>VW Caminhões</option><option>DAF</option><option>Iveco</option></select></div>
+        <div class="sf"><label>Modelo</label><input placeholder="Ex: FH 540, Actros…"></div>
+        <div class="sf"><label>Estado</label><select><option>Todo Brasil</option><option>São Paulo</option><option>Paraná</option><option>Minas Gerais</option><option>Mato Grosso</option></select></div>
+        <button class="sbtn">🔍 Ver Ofertas</button>
+      </div>
+      <div class="se">
+        <span style="font-size:12px;color:#888">Populares:</span>
+        <span class="tp">Volvo FH 540</span><span class="tp">Scania R 450</span><span class="tp">MB Actros</span><span class="tp">Graneleiro Randon</span>
+        <a href="#" style="font-size:12px;color:#E8411A;font-weight:600;margin-left:auto">Busca avançada →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="catb"><div class="sec">
+  <div class="cg">
+    <div class="ci act" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🚛</div><div class="cn">Cavalo Mecânico</div><div class="cc">48.200</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🚚</div><div class="cn">Truck 6×2</div><div class="cc">73.500</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🚐</div><div class="cn">Toco 4×2</div><div class="cc">51.000</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🏗️</div><div class="cn">Graneleiro</div><div class="cc">22.100</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🧊</div><div class="cn">Frigorífico</div><div class="cc">18.700</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">⛽</div><div class="cn">Tanque / Pipa</div><div class="cc">9.400</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">🚌</div><div class="cn">Ônibus</div><div class="cc">12.800</div></div>
+    <div class="ci" onclick="document.querySelectorAll('.ci').forEach(c=>c.classList.remove('act'));this.classList.add('act')"><div class="ce">📦</div><div class="cn">Baú / Sider</div><div class="cc">31.400</div></div>
+  </div>
+</div></div>
+
+<div class="sec">
+  <div class="bf">
+    <div class="bfl"><h2>🔥 Mega Feirão <span>WebPesados</span></h2><p>FINAME 0,89% a.m. · Parcela só em agosto · 12.400 ofertas</p></div>
+    <div class="bfst">
+      <div class="bfs"><div class="nv">12.400</div><div class="lv">Ofertas</div></div>
+      <div class="bfs"><div class="nv">0,89%</div><div class="lv">Taxa a.m.</div></div>
+      <div class="bfs"><div class="nv">-15%</div><div class="lv">Abaixo Fipe</div></div>
+    </div>
+    <button class="bs" style="font-size:14px;padding:11px 22px">Ver ofertas →</button>
+  </div>
+</div>
+
+<div class="rl">
+  <aside class="sd">
+    <div class="sdt">Filtros<a href="#">Limpar</a></div>
+    <div class="fg"><div class="fl">Tipo</div><select class="fsl"><option>Todos</option><option>Cavalo mecânico</option><option>Truck</option><option>Toco</option></select></div>
+    <div class="fg"><div class="fl">Marca</div>
+      <label class="fc"><input type="checkbox" checked><label>Volvo</label><span class="cnt">8.240</span></label>
+      <label class="fc"><input type="checkbox"><label>Mercedes-Benz</label><span class="cnt">7.100</span></label>
+      <label class="fc"><input type="checkbox"><label>Scania</label><span class="cnt">5.880</span></label>
+      <label class="fc"><input type="checkbox"><label>VW Caminhões</label><span class="cnt">4.200</span></label>
+      <label class="fc"><input type="checkbox"><label>DAF</label><span class="cnt">1.940</span></label>
+    </div>
+    <div class="fg"><div class="fl">Ano</div><div class="pr2"><input placeholder="De" value="2018"><input placeholder="Até" value="2025"></div></div>
+    <div class="fg"><div class="fl">Preço (R$)</div><div class="pr2"><input placeholder="Mínimo"><input placeholder="Máximo"></div></div>
+    <div class="fg"><div class="fl">Potência</div>
+      <label class="fc"><input type="checkbox"><label>Até 300 cv</label></label>
+      <label class="fc"><input type="checkbox"><label>300–450 cv</label></label>
+      <label class="fc"><input type="checkbox" checked><label>450–540 cv</label></label>
+      <label class="fc"><input type="checkbox"><label>Acima 540 cv</label></label>
+    </div>
+    <div class="fg"><div class="fl">Diferenciais</div>
+      <label class="fc"><input type="checkbox" checked><label>Vistoriado ✓</label></label>
+      <label class="fc"><input type="checkbox"><label>RNTRC verificado</label></label>
+      <label class="fc"><input type="checkbox"><label>CargoDelivery</label></label>
+      <label class="fc"><input type="checkbox"><label>Aceita troca</label></label>
+    </div>
+    <button class="bs" style="width:100%;padding:10px;font-size:13px">Aplicar filtros</button>
+  </aside>
+
+  <div>
+    <div class="bc"><a href="#">Início</a><span class="sp">/</span><a href="#">Caminhões</a><span class="sp">/</span><span>Volvo · Vistoriados</span></div>
+    <div class="af">
+      <span class="aft">Volvo <button>×</button></span>
+      <span class="aft">450–540 cv <button>×</button></span>
+      <span class="aft">Vistoriado ✓ <button>×</button></span>
+    </div>
+    <div class="rh">
+      <div class="rc"><span>8.240</span> caminhões encontrados</div>
+      <select class="ssr"><option>Mais relevantes</option><option>Menor preço</option><option>Maior preço</option><option>Mais recentes</option></select>
+    </div>
+    <div class="adb">
+      <div class="ico">💳</div>
+      <div><h4>Simule seu financiamento FINAME agora</h4><p>Parcele em até 60x · Aprovação em minutos</p></div>
+      <button class="bs">Simular</button>
+    </div>
+    <div class="lc">
+      <div class="hc">
+        <div class="hci">🚛<div class="bv">✓ Vistoriado</div></div>
+        <div class="hcb">
+          <div><div class="hct">Volvo FH 540 6×4 Globetrotter XL 2022</div><div class="hcs">São Paulo, SP · 280.000 km · Diesel · Automático</div><div class="hcsp"><span class="vs">540 cv</span><span class="vs">I-Shift 12v</span><span class="vs">6×4</span><span class="vs">Leito casal</span><span class="vs">RNTRC ✓</span></div></div>
+          <div class="hcd">Motor D13K 540cv Euro 6. Tacógrafo digital verificado. Revisão em dia na concessionária. Único dono desde 0km.</div>
+        </div>
+        <div class="hcr">
+          <div><div class="hp"><small>Preço</small>R$ 580.000</div><div style="font-size:11px;color:#E8411A;margin-top:4px;font-weight:600">ou parcele com FINAME</div></div>
+          <div class="hbts"><div class="hb1">📱 Ver contato</div><div class="hb2">💬 WhatsApp</div><div class="hb3">🔍 Ver detalhes</div></div>
+        </div>
+      </div>
+      <div class="hc">
+        <div class="hci" style="background:linear-gradient(135deg,#e0e8d4,#c8d4bc)">🚚</div>
+        <div class="hcb">
+          <div><div class="hct">Scania R 450 A4×2 Highline 2021</div><div class="hcs">Curitiba, PR · 390.000 km · Diesel</div><div class="hcsp"><span class="vs">450 cv</span><span class="vs">Opticruise</span><span class="vs">4×2</span><span class="vs">Ar cond.</span></div></div>
+          <div class="hcd">Manutenção full Scania. Histórico completo de tacógrafo. Aceita troca por veículo de menor valor + troco.</div>
+        </div>
+        <div class="hcr">
+          <div><div class="hp"><small>Preço</small>R$ 410.000</div></div>
+          <div class="hbts"><div class="hb1">📱 Ver contato</div><div class="hb2">💬 WhatsApp</div><div class="hb3">🔍 Ver detalhes</div></div>
+        </div>
+      </div>
+      <div class="hc">
+        <div class="hci" style="background:linear-gradient(135deg,#e8e0d4,#d4c8bc)">🏗️<div class="bv">✓ Vistoriado</div></div>
+        <div class="hcb">
+          <div><div class="hct">Mercedes-Benz Actros 2553 S 6×4 2020</div><div class="hcs">Goiânia, GO · 520.000 km · Diesel</div><div class="hcsp"><span class="vs">530 cv</span><span class="vs">PowerShift 3</span><span class="vs">6×4</span><span class="vs">StreamSpace</span></div></div>
+          <div class="hcd">Revisão feita em concessionária MB. Pneus novos (8 trocados). Freio motor. Nota fiscal disponível.</div>
+        </div>
+        <div class="hcr">
+          <div><div class="hp"><small>Preço</small>R$ 495.000</div></div>
+          <div class="hbts"><div class="hb1">📱 Ver contato</div><div class="hb2">💬 WhatsApp</div><div class="hb3">🔍 Ver detalhes</div></div>
+        </div>
+      </div>
+      <div class="hc">
+        <div class="hci" style="background:linear-gradient(135deg,#d4dce8,#bcc4d4)">🚛</div>
+        <div class="hcb">
+          <div><div class="hct">DAF XF 480 FT 4×2 2023</div><div class="hcs">Londrina, PR · 180.000 km · Diesel</div><div class="hcsp"><span class="vs">480 cv</span><span class="vs">TraXon 12v</span><span class="vs">4×2</span><span class="vs">Super Space</span></div></div>
+          <div class="hcd">Seminovo. Garantia de fábrica vigente. Único dono. IPVA quitado. Placa par.</div>
+        </div>
+        <div class="hcr">
+          <div><div class="hp"><small>Preço</small>R$ 620.000</div><div style="font-size:11px;color:#E8411A;margin-top:4px;font-weight:600">Novo no site</div></div>
+          <div class="hbts"><div class="hb1">📱 Ver contato</div><div class="hb2">💬 WhatsApp</div><div class="hb3">🔍 Ver detalhes</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:18px">
+      <button class="bo" style="padding:9px 26px;font-size:13px">Ver mais resultados</button>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<div class="sec">
+  <div class="sh"><h2 class="st">Destaques da <span>semana</span></h2><a href="#" class="sa">Ver todos →</a></div>
+  <div class="cg2">
+    <div class="vc"><div class="vci">🚛<div class="vh" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</div><div class="vbn">Novo</div><div class="vbf"><span>FINAME disponível</span><span style="color:#4ADE80">✓</span></div></div><div class="vb"><div class="vt">Volvo FH 540 2022</div><div class="vs2">São Paulo, SP · 280.000 km</div><div class="vsp"><span class="vs">540cv</span><span class="vs">6×4</span><span class="vs">Auto</span></div><div class="vpr"><div class="vp"><small>R$</small>580.000</div><button class="vbt">Contato</button></div></div></div>
+    <div class="vc"><div class="vci" style="background:linear-gradient(135deg,#e0e8d4,#c8d4bc)">🚚<div class="vh" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</div><div class="vbv">✓ Vistoriado</div></div><div class="vb"><div class="vt">Scania R 450 2021</div><div class="vs2">Curitiba, PR · 390.000 km</div><div class="vsp"><span class="vs">450cv</span><span class="vs">4×2</span></div><div class="vpr"><div class="vp"><small>R$</small>410.000</div><button class="vbt">Contato</button></div></div></div>
+    <div class="vc"><div class="vci" style="background:linear-gradient(135deg,#e8e0d4,#d4c8bc)">🏗️<div class="vh" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</div></div><div class="vb"><div class="vt">Graneleiro Randon 2020</div><div class="vs2">Goiânia, GO · Tri-eixo</div><div class="vsp"><span class="vs">88t</span><span class="vs">3 eixos</span></div><div class="vpr"><div class="vp"><small>R$</small>175.000</div><button class="vbt">Contato</button></div></div></div>
+    <div class="vc"><div class="vci" style="background:linear-gradient(135deg,#d4dce8,#bcc4d4)">🚛<div class="vh" onclick="this.textContent=this.textContent=='♡'?'❤️':'♡'">♡</div><div class="vbn">Novo</div></div><div class="vb"><div class="vt">DAF XF 480 FT 2023</div><div class="vs2">Londrina, PR · 180.000 km</div><div class="vsp"><span class="vs">480cv</span><span class="vs">4×2</span></div><div class="vpr"><div class="vp"><small>R$</small>620.000</div><button class="vbt">Contato</button></div></div></div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<div class="svcb"><div class="sec">
+  <h2 class="st" style="margin-bottom:16px">Nossos <span>Serviços</span></h2>
+  <div class="svcg">
+    <div class="sc"><div class="si">💳</div><div class="sct">Financiamento FINAME</div><div class="scd">Simule e contrate FINAME BNDESm, leasing e CDC online.</div><a href="#" class="scl">Simular agora →</a></div>
+    <div class="sc"><div class="si">🔍</div><div class="sct">Vistoria Técnica</div><div class="scd">Laudo com 80+ pontos, leitura de tacógrafo e RNTRC.</div><a href="#" class="scl">Agendar →</a></div>
+    <div class="sc"><div class="si">🔒</div><div class="sct">PagSeguro Pesados</div><div class="scd">Pagamento intermediado com escrow para alto valor.</div><a href="#" class="scl">Como funciona →</a></div>
+    <div class="sc"><div class="si">🚛</div><div class="sct">CargoDelivery</div><div class="scd">Compre sem sair de casa. Entrega com documentação.</div><a href="#" class="scl">Ver revendas →</a></div>
+  </div>
+</div></div>
+
+<div class="pnb"><div class="pni">
+  <div class="pnt">
+    <h2>Painel <span>WebPesados</span><br>para Revendas</h2>
+    <p>A plataforma completa de gestão para concessionárias e revendas de veículos pesados.</p>
+    <div class="pck">
+      <div class="pc">CRM com WhatsApp e follow-up automático</div>
+      <div class="pc">Publicação em 15+ marketplaces simultaneamente</div>
+      <div class="pc">Simulador de FINAME, leasing e consórcio</div>
+      <div class="pc">Relatórios de mercado por região e modelo</div>
+      <div class="pc">Universidade WebPesados com cursos ao vivo</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="bs" style="font-size:14px;padding:10px 20px">Conhecer o Painel</button>
+      <button class="bo" style="font-size:14px;padding:10px 20px;border-color:rgba(255,255,255,.25);color:#fff">Ver planos</button>
+    </div>
+  </div>
+  <div class="pnm">
+    <div class="pmb"><div class="pd" style="background:#ff5f57"></div><div class="pd" style="background:#ffbd2e"></div><div class="pd" style="background:#28c840"></div><div class="pmt">Painel WebPesados — Dashboard</div></div>
+    <div class="pbd">
+      <div class="pmst"><div class="psc"><div class="psn">48</div><div class="psl">Estoque</div></div><div class="psc"><div class="psn">127</div><div class="psl">Leads/mês</div></div><div class="psc"><div class="psn">R$2,1M</div><div class="psl">Negociando</div></div></div>
+      <div class="pmr"><div class="pmin"><div class="pmrn">Volvo FH 540 2022 — R$ 580k</div><div class="pmrs">Marcelo T. · São Paulo</div></div><span class="pms sh2">Quente 🔥</span></div>
+      <div class="pmr"><div class="pmin"><div class="pmrn">Scania R 450 2021 — R$ 410k</div><div class="pmrs">Transp. Neves · Curitiba</div></div><span class="pms sn">Novo</span></div>
+      <div class="pmr"><div class="pmin"><div class="pmrn">MB Actros 2553 — R$ 495k</div><div class="pmrs">Frotista MG · Uberlândia</div></div><span class="pms sw">Aguardando</span></div>
+      <div class="pmr"><div class="pmin"><div class="pmrn">DAF XF 480 2023 — R$ 620k</div><div class="pmrs">Logística Sul · Londrina</div></div><span class="pms sh2">Proposta ✓</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="sec">
+  <div class="sh"><h2 class="st">Planos para <span>Revendas</span></h2><span style="font-size:12px;color:#888">Pós-pago · Cancele quando quiser</span></div>
+  <div class="plg">
+    <div class="pl"><div class="pln">Starter</div><div class="plp"><span class="am">R$ 350</span><span class="mo">/mês</span></div><div class="plsp"></div><div class="plf">Até 20 anúncios ativos</div><div class="plf">15 leads inclusos/mês</div><div class="plf">CRM básico</div><div class="plf">Suporte via chat</div><div class="plf">Universidade básica</div><button class="plbt s">Começar grátis 90 dias</button></div>
+    <div class="pl ft"><div class="plbg">Mais popular</div><div class="pln" style="color:#E8411A">Controle</div><div class="plp"><span class="am">R$ 800</span><span class="mo">/mês</span></div><div class="plsp"></div><div class="plf">Anúncios ilimitados</div><div class="plf">Franquia de leads à escolha</div><div class="plf">CRM completo + WhatsApp</div><div class="plf">Simulador FINAME/leasing</div><div class="plf">Integrador 15+ canais</div><div class="plf">Suporte telefônico</div><button class="plbt p">Assinar agora</button></div>
+    <div class="pl"><div class="pln">Performance</div><div class="plp"><span class="am">R$ 1.500</span><span class="mo">/mês</span></div><div class="plsp"></div><div class="plf">Tudo do Controle</div><div class="plf">Leads ilimitados</div><div class="plf">CRM com IA e automação</div><div class="plf">Relatórios premium</div><div class="plf">Gerente de conta dedicado</div><div class="plf">Universidade ao vivo</div><button class="plbt s">Falar com consultor</button></div>
+  </div>
+</div>
+
+<div class="dv"></div>
+<div class="sec" style="text-align:center">
+  <h2 class="st" style="text-align:center;margin-bottom:16px">Todas as <span>marcas</span></h2>
+  <div class="br"><div class="bb">Volvo</div><div class="bb">Mercedes-Benz</div><div class="bb">Scania</div><div class="bb">VW Caminhões</div><div class="bb">DAF</div><div class="bb">Iveco</div><div class="bb">Ford Cargo</div><div class="bb">Randon</div><div class="bb">Facchini</div><div class="bb">Guerra</div><div class="bb">Librelato</div><div class="bb">Noma</div></div>
+</div>
+<div class="dv"></div>
+
+<div class="sec">
+  <div class="sh"><h2 class="st">Notícias e <span>Mercado</span></h2><a href="#" class="sa">Ver WM1 Pesados →</a></div>
+  <div class="ng">
+    <div class="nc"><div class="ni">📈</div><div class="nb"><div class="ntg">Mercado</div><div class="ntt">Caminhões usados crescem 27,7% em 2025 e batem recorde histórico</div><div class="nd">14 abr 2026</div></div></div>
+    <div class="nc"><div class="ni">⚡</div><div class="nb"><div class="ntg">Tecnologia</div><div class="ntt">Volvo lança FH Elétrico para longa distância no Brasil em 2026</div><div class="nd">10 abr 2026</div></div></div>
+    <div class="nc"><div class="ni">💰</div><div class="nb"><div class="ntg">Financiamento</div><div class="ntt">FINAME BNDESm: taxa cai para 0,89% ao mês — saiba como acessar</div><div class="nd">8 abr 2026</div></div></div>
+    <div class="nc"><div class="ni">🌾</div><div class="nb"><div class="ntg">Agronegócio</div><div class="ntt">Safra recorde 2026 aquece demanda por graneleiros no MT</div><div class="nd">5 abr 2026</div></div></div>
+  </div>
+</div>
+
+<div class="apb"><div class="api">
+  <div class="apt">
+    <h2>Baixe o app <span>WebPesados</span></h2>
+    <p>Compre, venda e gerencie seus caminhões direto do celular. Alertas, simulação de FINAME e chat com revendas.</p>
+    <div class="apbts">
+      <div class="apbt"><div><div class="asb">Disponível na</div><div class="anm">App Store</div></div></div>
+      <div class="apbt"><div><div class="asb">Disponível no</div><div class="anm">Google Play</div></div></div>
+    </div>
+  </div>
+  <div class="app"><div class="pp">📱</div><div class="pp" style="margin-top:22px">🚛</div></div>
+</div></div>
+
+<footer><div class="fi">
+  <div class="fg2">
+    <div class="fb"><div class="logo"><span>WEB</span>PESADOS</div><p>O maior marketplace de veículos pesados do Brasil. Conectamos compradores e vendedores com segurança e tecnologia.</p><div class="fsc"><div class="fsb">📘</div><div class="fsb">📸</div><div class="fsb">🐦</div><div class="fsb">in</div></div></div>
+    <div class="fc2"><h5>Comprar</h5><a href="#">Caminhões usados</a><a href="#">Cavalos mecânicos</a><a href="#">Implementos</a><a href="#">Ônibus</a><a href="#">0 km</a></div>
+    <div class="fc2"><h5>Vender</h5><a href="#">Anunciar</a><a href="#">Faz Tudo</a><a href="#">Vistoria Técnica</a><a href="#">CargoDelivery</a><a href="#">Leilão de frota</a></div>
+    <div class="fc2"><h5>Financiar</h5><a href="#">FINAME BNDESm</a><a href="#">Leasing</a><a href="#">CDC</a><a href="#">Consórcio</a><a href="#">Simular parcela</a></div>
+    <div class="fc2"><h5>WebPesados</h5><a href="#">Sobre nós</a><a href="#">Painel Revendas</a><a href="#">Notícias</a><a href="#">Carreiras</a><a href="#">Contato</a></div>
+  </div>
+  <div class="fbt"><p>© 2026 WebPesados · CNPJ 00.000.000/0001-00 · São Paulo, SP</p><div class="fbd"><span class="fbg">SSL Seguro</span><span class="fbg">LGPD</span><span class="fbg">ANTT</span></div></div>
+</div></footer>
+
+</body>
+</html>
